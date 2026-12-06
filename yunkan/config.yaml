@@ -17,7 +17,28 @@ privileged: []
 full_access: false
 map:
   - share:rw
+  - media:rw
   - backup:rw
+# 加载项备份只留配置、数据库、人脸 / 宠物样本这些恢复时必须有的东西；录像、事件截图、
+# 缓存和日志动辄几十上百 GB，打进备份会让每次备份又慢又大、甚至把盘写满。
+# 匹配规则是 Supervisor 拿完整路径按尾部比对，排除目录会连同其下全部内容一起跳过。
+# 录像目录放到 /share 或 /media（recordings_path 选项）后 /data/recordings 只是个软链，
+# 本来就不会被跟进去打包。
+backup_exclude:
+  - recordings/live
+  - recordings/rtp
+  - recordings/_archive
+  - recordings/events
+  - recordings/_snapshots
+  - recordings/_clips
+  - recordings/_exports
+  - recordings.incoming
+  - recordings.retired
+  - logs
+  - zlm-www
+  - trt-engines
+  - models-cache
+  - tts_cache
 ports:
   23406/tcp: 23406
   23880/tcp: 23880
@@ -38,8 +59,13 @@ panel_title: 云瞰
 panel_admin: true
 options:
   timezone: Asia/Shanghai
+  recordings_path: ""
 schema:
   timezone: str
+  # 录像放到哪：留空 = 加载项内部存储；或填 /share/... 、/media/... 下的目录
+  # （HA 里添加的网络存储就挂在 /media/<名称>、/share/<名称>）。改了重启加载项生效，
+  # 旧录像会先完整复制过去再切换。镜像里由 ha-addon-storage 启动步骤处理。
+  recordings_path: "str?"
 environment:
   TZ: "{{ options.timezone }}"
   SKYVIEW_SELF_CONTAINER_NAME: addon_local_yunkan

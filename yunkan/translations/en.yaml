@@ -1,0 +1,9 @@
+configuration:
+  recordings_path:
+    name: Recordings location
+    description: >-
+      Leave empty to keep recordings inside the add-on (on the Home Assistant system disk).
+      To use a NAS or another disk, add it under Settings → System → Storage first, then enter
+      a folder on it, e.g. /media/nas/yunkan. /share/yunkan or /media/yunkan also work.
+      Restart the add-on to apply. Existing recordings are copied to the new location before
+      switching, so the first start can take a while if you have many.

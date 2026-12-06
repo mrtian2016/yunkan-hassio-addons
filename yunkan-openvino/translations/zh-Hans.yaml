@@ -1,0 +1,7 @@
+configuration:
+  recordings_path:
+    name: 录像存放位置
+    description: >-
+      留空表示存在加载项内部（HA 系统盘）。想放到 NAS 或别的盘，先在 HA「设置 → 系统 → 存储」
+      添加网络存储，再填它下面的目录，例如 /media/nas/yunkan；也可以填 /share/yunkan、/media/yunkan。
+      改完重启加载项生效，已有录像会先完整复制到新位置再切换，录像多时启动要等一会儿。
