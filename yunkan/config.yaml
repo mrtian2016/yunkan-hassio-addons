@@ -1,5 +1,5 @@
 name: 云瞰 VMS
-version: "0.9.65"
+version: "1.0.0"
 slug: yunkan
 description: 自托管摄像头云录制 + AI 分析（人/车/人脸/车牌/姿态/跌倒）。本地优先，隐私不出局域网。
 url: https://yun-kan.com
@@ -54,6 +54,12 @@ ports_description:
   23515/tcp: 实时画面低延迟通道（TCP 回退）
   23443/tcp: 公网直连（HTTPS，默认关闭；在网页里启用外网访问后才需要）
 webui: "http://[HOST]:[PORT:23406]/"
+# 侧边栏直接打开云瞰（经 HA 登录后转发，远程访问 HA 时也能用）。端口只有 HA 自己连得上，
+# 与 environment 里的 SKYVIEW_INGRESS_PORT 必须一致；宿主网络下不用默认的 8099，免得和别的加载项撞。
+# 开了 ingress 后「打开 Web 界面」走侧边栏入口；局域网直连地址 http://<HA-IP>:23406/ 照常可用。
+ingress: true
+ingress_port: 23410
+ingress_stream: true
 panel_icon: mdi:cctv
 panel_title: 云瞰
 panel_admin: true
@@ -72,3 +78,4 @@ environment:
   # 加载项拿不到 docker 控制通道（平台限制，不是漏配）。显式声明部署形态，网页后台
   # 就会给「去 HA 的加载项页面点更新」而不是劝用户补一行挂载——不依赖运行时嗅探。
   SKYVIEW_DEPLOY_PLATFORM: ha_addon
+  SKYVIEW_INGRESS_PORT: "23410"
