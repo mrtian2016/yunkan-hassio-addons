@@ -1,8 +1,8 @@
-# 云瞰 VMS (OpenVINO) — Home Assistant Add-on
+# 云瞰 (OpenVINO) — Home Assistant Add-on
 
 OpenVINO 变体，**支持 Intel iGPU 推理加速**。如果你的 HA 主机是 J4125 / N100 /
 N305 / Core i3-12100 等带 UHD 6xx / Iris Xe / Arc iGPU 的机型，请装这个加载
-项；纯 CPU 推理请用并列的「云瞰 VMS」加载项。
+项；纯 CPU 推理请用并列的「云瞰」加载项。
 
 - 镜像：`registry.cn-hangzhou.aliyuncs.com/yunkan/yunkan-openvino:0.7.8`
 - 架构：仅 `amd64`
@@ -89,7 +89,7 @@ HA 备份本加载项时只包含配置、数据库、人脸 / 宠物样本等�
 
 ## 首次启动 / License / OTA / 故障排查
 
-与 CPU 加载项完全相同，详见姊妹加载项「云瞰 VMS」README 对应章节，这里不重复。
+与 CPU 加载项完全相同，详见姊妹加载项「云瞰」README 对应章节，这里不重复。
 
 ## 已知限制
 

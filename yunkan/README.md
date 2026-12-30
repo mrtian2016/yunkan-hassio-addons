@@ -1,4 +1,4 @@
-# 云瞰 VMS — Home Assistant Add-on
+# 云瞰 — Home Assistant Add-on
 
 把云瞰单镜像直接装进 Home Assistant，省去单独 docker compose 部署。
 
